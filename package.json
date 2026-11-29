@@ -1,0 +1,40 @@
+{
+  "name": "chez-tata-desktop",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Chez Tata — appli de bureau (Windows, Mac, Linux)",
+  "author": "Chez Tata <verlandndinga885@gmail.com>",
+  "homepage": "https://www.cheztata.cg",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.cheztata.cg.desktop",
+    "productName": "Chez Tata",
+    "copyright": "Chez Tata",
+    "files": ["main.cjs", "offline.html", "config.json", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ChezTata-Setup.${ext}"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "category": "public.app-category.food-and-drink"
+    },
+    "dmg": { "artifactName": "ChezTata.${ext}" },
+    "linux": {
+      "target": [{ "target": "AppImage", "arch": ["x64"] }],
+      "category": "Network"
+    },
+    "appImage": { "artifactName": "ChezTata.${ext}" }
+  }
+}

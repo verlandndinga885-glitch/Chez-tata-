@@ -1,0 +1,51 @@
+# Construit l'IPA iPhone dans le cloud (sans Mac) et l'envoie à TestFlight / App Store Connect.
+# Prérequis : compte Apple Developer (99 $/an) + clé API App Store Connect ajoutée dans Codemagic
+#   (Teams > Personal Account > Integrations > App Store Connect, nom : « Chez Tata »).
+# Mode d'emploi complet : docs/GUIDE-APPS.md (section iPhone).
+workflows:
+  ios-testflight:
+    name: Chez Tata iPhone (IPA → TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Chez Tata
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.cheztata.cg
+      groups:
+        - cheztata            # groupe de variables : VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY (+ VITE_VAPID_PUBLIC_KEY)
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Construire le site
+        script: |
+          npm install --no-audit --no-fund
+          npm run build
+      - name: Projet iPhone, icônes, écran de démarrage orange
+        script: |
+          npx cap add ios
+          npx capacitor-assets generate --ios --iconBackgroundColor "#EA580C" --splashBackgroundColor "#EA580C"
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSFaceIDUsageDescription string 'Se connecter rapidement à Chez Tata avec Face ID'" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST" || true
+          # Notifications : dépose ton GoogleService-Info.plist (Firebase) dans ios/App/App/ avant de synchroniser
+          npx cap sync ios
+      - name: Numéro de build (unique à chaque envoi)
+        script: |
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+      - name: Signature
+        script: xcode-project use-profiles
+      - name: Construire l'IPA
+        script: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="--workspace App.xcworkspace"; else TARGET="--project App.xcodeproj"; fi
+          xcode-project build-ipa $TARGET --scheme App
+    artifacts:
+      - ios/App/build/ios/ipa/*.ipa
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

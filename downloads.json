@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "base": "",
+  "files": {
+    "android": "ChezTata.apk",
+    "windows": "ChezTata.msi",
+    "windows_exe": "ChezTata-Setup.exe",
+    "mac": "ChezTata.dmg",
+    "linux": "ChezTata.AppImage"
+  },
+  "stores": {
+    "playstore": "",
+    "appstore": ""
+  },
+  "_aide": "Après ta première release GitHub, mets dans \"base\" : https://github.com/TON-COMPTE/TON-DEPOT/releases/latest/download/  (avec le / final). Ou, sans coder : Admin > Paramètres > Applications à télécharger."
+}

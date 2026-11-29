@@ -1,0 +1,18 @@
+[package]
+name = "chez-tata"
+version = "2.0.0"
+description = "Chez Tata — Brazzaville"
+authors = ["Chez Tata"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "chez_tata_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"   # ouvre WhatsApp, e-mail, téléphone dans le navigateur / l'appli du système

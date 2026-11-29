@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Permissions de la fenêtre principale Chez Tata",
+  "windows": ["main"],
+  "permissions": ["core:default", "opener:default"]
+}

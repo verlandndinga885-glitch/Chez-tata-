@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-tata: #ea580c;
+  --color-tata-light: #f97316;
+  --color-cream: #fff7ed;
+  --color-ink: #1c1917;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: #fff7ed;
+  color: #1c1917;
+  font-family: var(--font-sans);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes steam {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.06);
+    opacity: 1;
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #ffedd5 25%, #fed7aa 50%, #ffedd5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.card-shadow {
+  box-shadow: 0 6px 24px -10px rgba(194, 65, 12, 0.35);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* ================= MODE SOMBRE ================= */
+html.dark { color-scheme: dark; }
+html.dark body { background: #1a1a1a; color: #f5f5f4; }
+html.dark .bg-white, html.dark .bg-white\/90, html.dark .bg-white\/95 { background-color: #262626; }
+html.dark .bg-cream, html.dark .bg-cream\/95 { background-color: #1a1a1a; }
+html.dark .bg-orange-50, html.dark .bg-orange-100 { background-color: #3a2415; }
+html.dark .bg-stone-50, html.dark .bg-stone-100 { background-color: #2f2f2f; }
+html.dark .text-stone-900, html.dark .text-stone-800, html.dark .text-stone-700 { color: #ffffff; }
+html.dark .text-stone-600, html.dark .text-stone-500 { color: #d6d3d1; }
+html.dark .text-stone-400 { color: #a8a29e; }
+html.dark .text-orange-700 { color: #fdba74; }
+html.dark .border-orange-100, html.dark .border-stone-200, html.dark .border-stone-100 { border-color: #3f3f3f; }
+html.dark .ring-white { --tw-ring-color: #1a1a1a; }
+html.dark input, html.dark select, html.dark textarea { background-color: #2f2f2f; color: #fff; border-color: #444; }
+html.dark input::placeholder, html.dark textarea::placeholder { color: #a8a29e; }
+html.dark .card-shadow { box-shadow: 0 6px 24px -10px rgba(0, 0, 0, 0.7); }
+html.dark .skeleton { background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%); background-size: 200% 100%; }
+/* Les boutons orange restent toujours visibles */
+html.dark .bg-orange-600, html.dark .bg-orange-500 { background-color: #ea580c; color: #fff; }

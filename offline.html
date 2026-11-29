@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chez Tata — hors-ligne</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fff7ed; color: #1c1917; font-family: system-ui, "Segoe UI", sans-serif; text-align: center; }
+      .box { max-width: 380px; padding: 24px; }
+      h1 { font-size: 24px; margin: 8px 0; }
+      p { color: #78716c; }
+      button { background: #ea580c; color: #fff; border: 0; border-radius: 99px; padding: 12px 28px; font-weight: 700; font-size: 16px; cursor: pointer; }
+      button:hover { background: #c2410c; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div style="font-size:56px">📡</div>
+      <h1>Pas de connexion</h1>
+      <p>Chez Tata a besoin d'internet pour afficher le menu et prendre ta commande. Vérifie ta connexion puis réessaie.</p>
+      <button id="retry" type="button">Réessayer</button>
+    </div>
+    <script>
+      document.getElementById("retry").addEventListener("click", function () {
+        try {
+          var u = new URL(new URLSearchParams(location.search).get("u") || "");
+          if (u.protocol === "https:") location.href = u.href;
+        } catch (e) {}
+      });
+      window.addEventListener("online", function () { document.getElementById("retry").click(); });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+# Config Supabase CLI. Le project_id local est un simple nom ; le projet distant est relié par `supabase link`.
+project_id = "cheztata"
+
+[auth]
+enable_signup = false          # personne ne peut créer de compte : seul l'admin créé par scripts/create-admin.mjs existe
+minimum_password_length = 10
+
+[functions.notify-admin]
+verify_jwt = false             # appelée par un Database Webhook, protégée par l'en-tête x-webhook-secret
+
+[functions.admin-login]
+verify_jwt = false             # appelée depuis la page admin AVANT connexion ; limite d'essais + journal gérés dans la fonction
+
+[functions.notify-status]
+verify_jwt = false             # appelée par un Database Webhook (UPDATE commandes), protégée par x-webhook-secret

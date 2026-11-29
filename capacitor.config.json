@@ -1,0 +1,43 @@
+{
+  "appId": "com.cheztata.cg",
+  "appName": "Chez Tata",
+  "webDir": "dist",
+  "backgroundColor": "#FFF7ED",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "launchAutoHide": true,
+      "backgroundColor": "#EA580C",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "androidSpinnerStyle": "large",
+      "spinnerColor": "#FFFFFF",
+      "splashFullScreen": true,
+      "splashImmersive": true
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#EA580C",
+      "overlaysWebView": false
+    }
+  },
+  "loggingBehavior": "none",
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#EA580C"
+  }
+}
